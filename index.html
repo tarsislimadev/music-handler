@@ -1,18 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>music</title>
+  <title>Air Drawing</title>
   <meta name="google-adsense-account" content="ca-pub-8803365396237758">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8803365396237758" crossorigin="anonymous"></script>
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
-  <div id="app"></div>
+  <main class="app">
+    <header class="toolbar" aria-label="Drawing controls">
+      <button id="start-camera" type="button">Start Camera</button>
+      <button id="stop-camera" type="button" disabled>Stop Camera</button>
+
+      <label>
+        Color
+        <input id="ink-color" type="color" value="#ff4d8d">
+      </label>
+
+      <label>
+        Thickness
+        <input id="ink-width" type="range" min="2" max="24" value="6">
+      </label>
+
+      <label>
+        Gesture
+        <select id="gesture-mode">
+          <option value="pinch">Pinch</option>
+          <option value="index">Index finger</option>
+        </select>
+      </label>
+
+      <label class="toggle">
+        <input id="smoothing" type="checkbox" checked>
+        Smoothing
+      </label>
+
+      <label class="toggle">
+        <input id="fallback-mode" type="checkbox" title="Lighting-sensitive skin-mask fallback">
+        OpenCV fallback
+      </label>
+
+      <button id="pen-toggle" type="button" class="secondary" aria-pressed="false">Pen Up</button>
+      <button id="undo" type="button" class="secondary">Undo</button>
+      <button id="clear" type="button" class="secondary">Clear</button>
+      <button id="save" type="button" class="secondary">Save PNG</button>
+      <button id="save-ink" type="button" class="secondary">Save Ink PNG</button>
+    </header>
+
+    <section class="status-row" aria-live="polite">
+      <span id="app-status" class="status">Loading models...</span>
+      <span id="gesture-status" class="status">Pen up</span>
+      <span id="fps-status" class="status">0 FPS</span>
+    </section>
+
+    <section class="viewport-shell">
+      <video id="camera" autoplay playsinline muted></video>
+      <canvas id="live-canvas" width="640" height="480" aria-label="Camera and hand tracking preview"></canvas>
+      <canvas id="ink-canvas" width="640" height="480" aria-label="Air drawing ink"></canvas>
+    </section>
+  </main>
 
   <script type="module" src="./index.js"></script>
 </body>
-
 </html>
